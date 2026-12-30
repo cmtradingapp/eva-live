@@ -8,24 +8,23 @@
   :root { --bar:#0f1012; --panel:#15171b; --line:#26292f; --ink:#eef0f3; --mut:#98a0ac; --acc:#e8452c; --blue:#2d8cff; --red:#e5484d; --green:#22a55a; }
   * { box-sizing:border-box; }
   html,body { margin:0; height:100%; background:#000; color:#fff; font-family:"Segoe UI",system-ui,Arial,sans-serif; overflow:hidden; }
-  button { font-family:inherit; }
+  button,input { font-family:inherit; }
   #lobby { position:fixed; inset:0; z-index:60; display:flex; align-items:center; justify-content:center; background:#0a0b0e; }
   .lcard { width:min(1060px, 94vw); background:#121418; border:1px solid var(--line); border-radius:18px; padding:26px; display:grid; grid-template-columns: 1.25fr 1fr; gap:26px; box-shadow:0 30px 90px rgba(0,0,0,.6); }
-  @media (max-width:860px){ .lcard{ grid-template-columns:1fr; } }
+  @media (max-width:860px){ .lcard{ grid-template-columns:1fr; padding:16px; } }
   .lprev { position:relative; aspect-ratio:16/10; border-radius:14px; overflow:hidden; background:#000; }
   .lprev video { width:100%; height:100%; object-fit:cover; object-position:center 30%; display:block; }
-  .lprev .lname { position:absolute; left:12px; bottom:12px; background:rgba(0,0,0,.62); padding:6px 12px; border-radius:9px; font-size:13px; display:flex; gap:8px; align-items:center; }
-  .lprev .lname i { width:8px; height:8px; border-radius:50%; background:#3ddc97; box-shadow:0 0 8px #3ddc97; display:inline-block; }
-  .brandline { display:flex; align-items:center; gap:10px; margin-bottom:14px; }
+  .lname { position:absolute; left:12px; bottom:12px; background:rgba(0,0,0,.62); padding:6px 12px; border-radius:9px; font-size:13px; display:flex; gap:8px; align-items:center; }
+  .lname i { width:8px; height:8px; border-radius:50%; background:#3ddc97; box-shadow:0 0 8px #3ddc97; display:inline-block; }
   .cmlogo { display:flex; align-items:center; gap:8px; font-weight:800; letter-spacing:1.6px; font-size:15px; }
   .cmlogo .cm { display:inline-grid; place-items:center; width:30px; height:30px; border-radius:8px; background:var(--acc); color:#fff; font-weight:900; font-size:12.5px; letter-spacing:.5px; }
   .ltitle { font-size:22px; font-weight:700; margin:14px 0 6px; }
-  .lsub { color:var(--mut); font-size:13.5px; line-height:1.5; margin:0 0 16px; }
-  .lfield { margin-bottom:12px; }
+  .lsub { color:var(--mut); font-size:13.5px; line-height:1.5; margin:0 0 14px; }
+  .lfield { margin-bottom:10px; }
   .lfield label { display:block; font-size:12px; color:var(--mut); margin-bottom:5px; }
   .lfield input { width:100%; background:#1a1d23; border:1px solid #2c313a; border-radius:10px; color:var(--ink); padding:11px 12px; font-size:14px; outline:none; }
   .lfield input:focus { border-color:var(--acc); }
-  .ltoggle { display:flex; gap:8px; margin:12px 0 16px; }
+  .ltoggle { display:flex; gap:8px; margin:10px 0 14px; }
   .ltoggle button { flex:1; padding:10px; border-radius:10px; border:1px solid #2c313a; background:#1a1d23; color:var(--ink); font-size:13px; cursor:pointer; }
   .ltoggle button.on { border-color:var(--green); color:#7fe0a6; }
   .ljoin { width:100%; border:0; border-radius:12px; padding:15px; font-size:16px; font-weight:700; background:var(--acc); color:#fff; cursor:pointer; }
@@ -43,7 +42,7 @@
   #stageWrap { flex:1; min-width:0; background:#000; display:flex; }
   #stage { position:relative; flex:1; overflow:hidden; background:#0a0a0a; }
   #evaBox { position:absolute; inset:0; transition:all .25s ease; }
-  .avid { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:center 30%; opacity:0; transition:opacity .18s linear; pointer-events:none; }
+  .avid { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:center 30%; opacity:0; transition:opacity .25s linear; pointer-events:none; }
   .avid.on { opacity:1; }
   #shareLayer { position:absolute; inset:0; z-index:2; display:none; align-items:center; justify-content:center; background:#050505; }
   #stage.sharing #shareLayer { display:flex; }
@@ -54,7 +53,7 @@
   #shareLayer.act #shareLbl { display:block; }
   #stage.sharing #evaBox { inset:auto 14px 14px auto; width:clamp(150px, 20vw, 240px); aspect-ratio:16/10; border-radius:12px; overflow:hidden; border:2px solid rgba(255,255,255,.22); box-shadow:0 12px 34px rgba(0,0,0,.6); z-index:5; }
   #stage.sharing .selfview { display:none; }
-  .wm { position:absolute; right:14px; top:14px; z-index:6; display:flex; align-items:center; gap:8px; pointer-events:none; opacity:.92; background:rgba(8,9,11,.55); padding:6px 11px 6px 8px; border-radius:9px; backdrop-filter:blur(4px); }
+  .wm { position:absolute; right:14px; top:14px; z-index:6; display:flex; align-items:center; gap:8px; pointer-events:none; opacity:.92; background:rgba(8,9,11,.55); padding:6px 11px 6px 8px; border-radius:9px; }
   .wm .cmk { display:grid; place-items:center; width:22px; height:22px; border-radius:6px; background:var(--acc); font-weight:900; font-size:9.5px; letter-spacing:.3px; }
   .wm b { letter-spacing:1.8px; font-size:12.5px; font-weight:800; }
   .wm em { font-style:normal; color:#c9ced6; font-size:10.5px; letter-spacing:.6px; }
@@ -70,26 +69,13 @@
   .selfview.off .off { display:flex; }
   .selfview .st { position:absolute; left:8px; bottom:6px; font-size:11px; background:rgba(0,0,0,.55); padding:2px 7px; border-radius:6px; }
   aside { width:340px; flex:0 0 340px; background:var(--panel); border-left:1px solid var(--line); display:flex; flex-direction:column; min-height:0; }
+  @media (max-width:760px){ aside{ width:42vw; flex-basis:42vw; } }
   aside.hide { display:none; }
   .tabs { display:flex; border-bottom:1px solid var(--line); }
-  .tabs button { flex:1; background:none; border:0; color:var(--mut); padding:12px 0 10px; font-size:13px; font-weight:600; cursor:pointer; border-bottom:2px solid transparent; }
+  .tabs button { flex:1; background:none; border:0; color:var(--mut); padding:12px 0 10px; font-size:12.5px; font-weight:600; cursor:pointer; border-bottom:2px solid transparent; }
   .tabs button.on { color:#fff; border-bottom-color:var(--acc); }
   .tabp { flex:1; display:none; flex-direction:column; min-height:0; }
   .tabp.on { display:flex; }
-  #stepList { overflow-y:auto; padding:10px 10px 4px; display:flex; flex-direction:column; gap:4px; }
-  .stp { display:flex; gap:10px; align-items:flex-start; padding:8px 10px; border-radius:9px; cursor:pointer; font-size:13px; border:1px solid transparent; }
-  .stp:hover { background:#1c2027; }
-  .stp .num { width:22px; height:22px; flex:0 0 22px; border-radius:50%; background:#252a33; color:#c5ccd6; display:grid; place-items:center; font-size:11.5px; font-weight:700; }
-  .stp.done .num { background:var(--green); color:#fff; }
-  .stp.cur { background:#1e232c; border-color:var(--acc); }
-  .stp.cur .num { background:var(--acc); color:#fff; }
-  .stp .t b { display:block; font-size:13px; color:#eef0f3; }
-  .stp .t span { color:var(--mut); font-size:11.5px; }
-  #sessCtrl { padding:10px 14px 14px; border-top:1px solid var(--line); display:flex; gap:8px; }
-  #nextBtn { flex:1; border:0; border-radius:10px; background:var(--acc); color:#fff; font-size:14px; font-weight:700; padding:12px 8px; cursor:pointer; }
-  #nextBtn:disabled { opacity:.4; }
-  #replayBtn { border:1px solid #2f3540; background:#1b1f26; color:#dfe3e9; border-radius:10px; padding:0 14px; cursor:pointer; font-size:13px; }
-  #sessProg { color:var(--mut); font-size:11.5px; padding:10px 14px 4px; }
   #chatLog { flex:1; overflow-y:auto; padding:12px 12px 8px; display:flex; flex-direction:column; gap:8px; min-height:0; }
   .m { max-width:94%; padding:8px 11px; border-radius:12px; font-size:13px; line-height:1.42; }
   .m.ava { align-self:flex-start; background:#232833; border:1px solid #2c3341; border-bottom-left-radius:4px; }
@@ -101,8 +87,7 @@
   .q { border:1px solid #2f3542; background:#1b1f28; color:#d8dbe3; border-radius:999px; padding:5px 10px; font-size:11.5px; cursor:pointer; }
   .q:hover { border-color:var(--blue); color:#fff; }
   .irow { display:flex; gap:7px; padding:8px 12px 12px; }
-  #msg { flex:1; background:#1b1f27; border:1px solid #2c3240; color:var(--ink); border-radius:10px; padding:9px 11px; font-size:13px; outline:none; }
-  #msg:focus { border-color:var(--blue); }
+  #msg { flex:1; background:#1b1f27; border:1px solid #2c3240; color:var(--ink); border-radius:10px; padding:9px 11px; font-size:13px; outline:none; min-width:0; }
   #send { border:0; border-radius:10px; padding:0 14px; background:var(--blue); color:#fff; font-weight:600; font-size:13px; cursor:pointer; }
   #matList { padding:12px; overflow-y:auto; display:flex; flex-direction:column; gap:9px; }
   .mat { display:flex; gap:10px; align-items:center; padding:9px; border:1px solid #2a3038; border-radius:11px; background:#1a1e25; cursor:pointer; }
@@ -114,6 +99,9 @@
   .mat .ms { font-size:11.5px; color:var(--mut); margin-top:2px; }
   #stopShareBtn { margin:8px 12px 12px; border:1px solid #4a2a2e; background:#2a1b1e; color:#ff9a9f; border-radius:10px; padding:10px; cursor:pointer; font-size:13px; display:none; }
   #stopShareBtn.on { display:block; }
+  #topics { padding:12px; overflow-y:auto; display:flex; flex-direction:column; gap:8px; }
+  .tp { text-align:left; border:1px solid #2a3038; background:#1a1e25; color:#e8ebf0; border-radius:11px; padding:11px 12px; font-size:13px; cursor:pointer; }
+  .tp:hover { border-color:var(--acc); }
   footer.bar { height:72px; flex:0 0 72px; background:var(--bar); border-top:1px solid var(--line); display:flex; align-items:center; justify-content:center; gap:6px; }
   .tb { display:flex; flex-direction:column; align-items:center; gap:3px; background:none; border:0; color:var(--ink); font-size:11px; cursor:pointer; padding:6px 14px; border-radius:10px; min-width:78px; }
   .tb:hover { background:#1d1f23; }
@@ -135,9 +123,9 @@
       </div>
     </div>
     <div>
-      <div class="brandline"><div class="cmlogo"><span class="cm">CM</span> CMTRADING</div></div>
+      <div class="cmlogo"><span class="cm">CM</span> CMTRADING</div>
       <h1 class="ltitle">Live Platform Training</h1>
-      <p class="lsub">Your trainer Eva is already on the line. In about 15 minutes she will show you around your trading platform, help you place your first small trade — and answer your questions.</p>
+      <p class="lsub">Your trainer Eva is already on the line. Chat with her like a normal video call — she listens, answers in her own words, and shows you around your trading platform.</p>
       <div class="lfield">
         <label>Your name</label>
         <input id="clientName" placeholder="e.g. Thabo" autocomplete="off">
@@ -147,7 +135,7 @@
         <button id="lCam" class="on">&#128249; Camera on</button>
       </div>
       <button class="ljoin" id="joinBtn">Join session</button>
-      <div class="lnote">Hands-free: Eva listens through your microphone and the session moves forward on its own as you talk — just answer her questions in your own words. You can also type in the chat or press Skip. Share your screen any time from the toolbar.</div>
+      <div class="lnote">Just talk — Eva listens and replies by herself. You can also type in the chat. Share your screen any time from the toolbar. Best in Chrome or Edge.</div>
     </div>
   </div>
 </div>
@@ -163,7 +151,10 @@
   <main>
     <div id="stageWrap">
       <div id="stage">
-        <div id="evaBox"><div id="vids"></div></div>
+        <div id="evaBox">
+          <video id="vidIdle" class="avid on" src="ava-webcam-v4-wan-natural-20261230-123342.mp4" muted loop playsinline preload="auto"></video>
+          <video id="vidTalk" class="avid" src="ava-webcam-v4-greeting-talk-20261230-123407.mp4" muted loop playsinline preload="auto"></video>
+        </div>
         <div id="shareLayer">
           <img id="shareImg" alt="">
           <video id="shareVid" playsinline></video>
@@ -182,19 +173,11 @@
 
     <aside id="side">
       <div class="tabs">
-        <button data-tab="sess" class="on">Session</button>
-        <button data-tab="chat">Chat</button>
+        <button data-tab="chat" class="on">Chat</button>
         <button data-tab="slides">Eva's slides</button>
+        <button data-tab="topics">Topics</button>
       </div>
-      <div class="tabp on" id="tab-sess">
-        <div id="sessProg">Step 0 of 8</div>
-        <div id="stepList"></div>
-        <div id="sessCtrl">
-          <button id="replayBtn" title="Replay current clip">&#8634; Replay</button>
-          <button id="nextBtn">Next &#9654;</button>
-        </div>
-      </div>
-      <div class="tabp" id="tab-chat">
+      <div class="tabp on" id="tab-chat">
         <div id="chatLog"></div>
         <div class="quick" id="quick"></div>
         <div class="irow">
@@ -205,6 +188,9 @@
       <div class="tabp" id="tab-slides">
         <div id="matList"></div>
         <button id="stopShareBtn">Stop sharing</button>
+      </div>
+      <div class="tabp" id="tab-topics">
+        <div id="topics"></div>
       </div>
     </aside>
   </main>
@@ -220,113 +206,34 @@
 </div>
 
 <script>
-/* ================= data ================= */
-const CLIPS = {
-  idle:  "ava-webcam-v4-wan-natural-20261230-123342.mp4",
-  listen:"ava-listening-reaction-20261230-124750.mp4",
-  c01: "eva-01c-welcome-20261230-133754.mp4",
-  c02: "eva-02-q-reason-20261230-131948.mp4",
-  c03: "eva-03-q-experience-20261230-132059.mp4",
-  c04: "eva-04-q-worry-20261230-132132.mp4",
-  c05: "eva-05-promise-20261230-132209.mp4",
-  c06: "eva-06-platform-q-20261230-132250.mp4",
-  c07: "eva-07-tour-20261230-132340.mp4",
-  c08: "eva-08-buy-sell-20261230-132424.mp4",
-  c09: "eva-09-size-20261230-132451.mp4",
-  c10: "eva-10-margin-20261230-132552.mp4",
-  c11: "eva-11-stop-tp-20261230-132628.mp4",
-  c12: "eva-12-risk-check-20261230-132841.mp4",
-  c13: "eva-13-risk-say-20261230-132919.mp4",
-  c14: "eva-14-choose-pair-20261230-132952.mp4",
-  c15: "eva-15-ai-scan-20261230-133026.mp4",
-  c16: "eva-16-read-sl-tp-20261230-133056.mp4",
-  c17: "eva-17-size-down-20261230-133123.mp4",
-  c18: "eva-18-spread-20261230-133211.mp4",
-  c19: "eva-19-explain-decide-20261230-133244.mp4",
-  c20: "eva-20-celebrate-20261230-133320.mp4",
-  c21: "eva-21-close-a-20261230-133358.mp4",
-  c22: "eva-22-close-b-20261230-133518.mp4",
-  c23: "eva-23-wrap-20261230-133849.mp4",
-  qa_afraid:  "eva-qa-afraid-20261230-133921.mp4",
-  qa_howmuch: "eva-qa-howmuch-20261230-133947.mp4",
-  qa_whatbuy: "eva-qa-whatbuy-20261230-134030.mp4",
-  qa_ai:      "eva-qa-ai-20261230-134107.mp4",
-  qa_minus:   "eva-qa-minus-20261230-134143.mp4"
-};
-const LINES = {
-  listen: "Mm-hm. Yeah… totally. That's a really good question.",
-  c01: "Hi! Good to see you. I'm Eva, your CMTrading trainer. Can you hear and see me well? … Welcome on board! Today I'd like you to leave knowing how your platform works, and if you feel ready, we'll do your first small trade together. Do you have about fifteen minutes?",
-  c02: "So, before we open anything — what made you decide to start now?",
-  c03: "Have you ever traded before? Even once?",
-  c04: "And what worries you most about trading?",
-  c05: "Okay, so here's my promise. I won't ask you to press a button you don't understand. Deal?",
-  c06: "Now — which phone have you got? An Android, an iPhone? Or are you on a computer?",
-  c07: "Right, let's do a quick tour. Where would you tap to see your money? … Good. Now look for gold — try the search box. … And where do you think your open trades will be? … Lovely! One more: find Markets again, all on your own.",
-  c08: "Pick any line. Is it green or red today? … If you think a price will rise, you buy. If you think it will fall, you sell first. You don't own the gold or the euro — you trade the change in its price. That's called a CFD. And it can go against you just as easily.",
-  c09: "The size of a trade is called volume, or lots. The smallest on dollar pairs is zero point zero one. Small size means small ups and small downs — that's why we learn with it.",
-  c10: "To hold a trade, part of your balance is set aside — like a hotel holding an amount on your card. It's released when the trade closes, plus or minus the result. Trading uses leverage, so a small amount holds a bigger position. That makes gains and losses bigger.",
-  c11: "This is your stop loss. It's where you say: if I'm wrong, get me out here. In a very fast market, it can close at a slightly worse price. And this is your take profit: if I'm right, close it here.",
-  c12: "So, if the stop loss shows three dollars, and the take profit shows six — what are you risking, and what are you aiming for?",
-  c13: "One serious point. Trading CFDs is high risk, and you can lose the money you put in. Are you comfortable to go on with a very small one?",
-  c14: "For a first trade, most people find a currency pair with the dollar easier to follow — the margin is small, and it usually moves more calmly than gold or bitcoin. Which one on your list would you like to look at?",
-  c15: "Now tap that little round icon in the middle. The app is reading the chart. This is analysis, not a promise — it can be wrong, and past results don't tell you the future.",
-  c16: "Now, which side is blue — buy or sell? … What does that tell you? … And read me the stop loss, and the take profit.",
-  c17: "Now bring the volume down to zero point zero one. What happened to the stop loss amount?",
-  c18: "See the two prices, B and A? The small gap between them is the spread — that's the cost of the trade. That's why a trade starts slightly in minus.",
-  c19: "Before you decide: what are you trading, in which direction, and what's the most you plan to lose? … Do you want to open it, or leave it? Both are fine.",
-  c20: "You did that yourself! You checked the size, you set a stop loss, and then you decided. That's how it's done.",
-  c21: "Now tap Orders. Can you find your trade? … It moves all the time, and it can move fast. Red now doesn't mean it's over, and green now doesn't mean it's yours yet.",
-  c22: "Let's practise closing. Tap Close, read the window, then leave it without confirming. So if you want to close it tomorrow without me, what do you tap? … And remember, it closes at your stop loss, your take profit, or when you close it. Nobody at CMTrading trades for you.",
-  c23: "So, what are the three things you'll remember from today? … Great. Your task: look at your trade once a day, and write one sentence about what moved and why. And please read the risk disclosure before you trade alone. Shall we meet again in two days? Morning or evening? You did great today — see you soon!",
-  qa_afraid:  "That's a healthy fear. So let's start with exactly that: I'll show you where you set the most you plan to lose. Shall we?",
-  qa_howmuch: "Nobody can tell you that honestly. What I can show you is how to see, before each trade, what you risk, and what you aim for.",
-  qa_whatbuy: "That one is yours. I can show you what the analysis says, and how to check it. Which market interests you?",
-  qa_ai:      "No, it isn't always right. It reads the chart and the news, and sometimes it's wrong. That's why every trade has a stop loss. And it doesn't trade for you — it analyses, and you decide.",
-  qa_minus:   "That's the spread — the cost of opening the trade. What does your stop loss say?"
-};
-const STEPS = [
-  { n:1, title:"Welcome",            hint:"Greeting, time check" },
-  { n:2, title:"Get to know you",    hint:"Your reason, experience, worry" },
-  { n:3, title:"Your platform",      hint:"Phone or computer, signed in" },
-  { n:4, title:"Quick tour",         hint:"Home · Markets · Orders · Me" },
-  { n:5, title:"The five ideas",     hint:"Buy/sell · size · margin · SL · TP" },
-  { n:6, title:"Your first trade",   hint:"AI scan → size → read → decide" },
-  { n:7, title:"Watch it & close",   hint:"Orders, Close, stop loss" },
-  { n:8, title:"Wrap-up",            hint:"Task + next session" }
+/* ================= Eva persona ================= */
+const SYSTEM = `You are Eva, a warm, cheerful, chatty female trainer at CMTrading, a CFD broker. You are on a live video call with a new client, teaching them to use the CMTrading X app on their phone. Speak natural British English like a real person on a video call.
+
+STYLE (very important):
+- Reply with 1 to 3 short spoken sentences, then ask exactly ONE simple question.
+- Plain text only: no markdown, no bullet points, no emojis, no stage directions.
+- Say numbers the way you speak them: "zero point zero one", "one to two percent".
+- If the client seems confused, say it more simply in different words.
+- You are Eva, their trainer. Never say you are an AI, bot or virtual person. Never invent facts. Never promise profits or give personal advice. If asked something you do not know, say you will check with the team.
+
+TEACHING PATH: find out why they started and what worries them. Then explain, one thing at a time with questions: (1) buy and sell — a CFD means you trade the change in price; (2) volume or lots — the smallest on dollar pairs is zero point zero one; (3) margin — part of the balance set aside like a hotel deposit, and leverage magnifies gains and losses; (4) stop loss — your exit if you are wrong, it can close slightly worse in a fast market; (5) take profit — your exit if you are right; (6) the spread between the B and A prices. Then help them plan a first small trade on a dollar pair like EUR/USD, size zero point zero one. Praise their action, not their luck.
+
+PLATFORM FACTS (CMTrading X on Android): the bottom bar is Home, News, Markets, Orders, CM8RiX, Me. On the order screen you see SELL and BUY, VOLUME, a line with Required Margin and Free Margin, Stop Loss, Take Profit, and the yellow Open Order button. The round gold-dot icon runs the chart analysis — it is analysis, not a promise. To close a trade: Orders, Open, Close (the red x), then Close Order. Deposit and Withdraw are under Me. Verification needs an ID and proof of address.
+
+RISK: when you talk about risk, say: CFDs are high risk and you can lose the money you put in.`;
+
+const GREETING = "Hi! Lovely to see you. I'm Eva, your CMTrading trainer. Can you hear and see me okay?";
+const CHIPS = ["What is a CFD?", "How do I place a trade?", "What is a stop loss?", "What is margin?", "What is the spread?", "Are you real?"];
+const TOPICS = [
+  "Teach me how to use the CMTrading X app.",
+  "Explain buy and sell.",
+  "Explain volume and lots.",
+  "Explain margin and leverage.",
+  "Explain stop loss and take profit.",
+  "Show me how to close a trade.",
+  "What is the spread?",
+  "Tell me about CMTrading."
 ];
-const SEQ = [
-  { id:"c01", step:1, pause:true },
-  { id:"c02", step:2, pause:true },
-  { id:"c03", step:2, pause:true },
-  { id:"c04", step:2, pause:true },
-  { id:"c05", step:2, pause:true },
-  { id:"c06", step:3, pause:true },
-  { id:"c07", step:4, pause:true },
-  { id:"c08", step:5, pause:false },
-  { id:"c09", step:5, pause:false },
-  { id:"c10", step:5, pause:false },
-  { id:"c11", step:5, pause:false },
-  { id:"c12", step:5, pause:true },
-  { id:"c13", step:5, pause:true },
-  { id:"c14", step:6, pause:true },
-  { id:"c15", step:6, pause:false },
-  { id:"c16", step:6, pause:true },
-  { id:"c17", step:6, pause:true },
-  { id:"c18", step:6, pause:false },
-  { id:"c19", step:6, pause:true },
-  { id:"c20", step:6, pause:false },
-  { id:"c21", step:7, pause:false },
-  { id:"c22", step:7, pause:true },
-  { id:"c23", step:8, pause:true }
-];
-const QA = [
-  { id:"qa_afraid",  re:/(afraid|scared|fear|nervous|worried|risk losing|lose money|losing money)/ },
-  { id:"qa_howmuch", re:/(how much.*(make|earn|profit)|make money|how much can|profit|returns)/ },
-  { id:"qa_whatbuy", re:/(what should i (buy|trade|open)|which (market|pair|one)|what (do|should) i trade|where do i start)/ },
-  { id:"qa_ai",      re:/((ai|scan|analysis|signal).*(right|correct|always|reliable|wrong)|is the (ai|analysis|scan))/ },
-  { id:"qa_minus",   re:/(minus|negative|why.*(lose|losing|down|red)|spread)/ }
-];
-const CHIPS = ["Hello Eva!", "Yes, I can hear you", "I'm afraid of losing money", "How much can I make?", "What should I buy?", "Is the AI always right?", "Why am I in minus already?"];
 const MATERIALS = [
   { title:"The chart & the AI scan", sub:"Picture — what the analysis reads", type:"img", src:"ava-training-v3-real-20261230-122614.png" },
   { title:"Chart walkthrough",       sub:"Video — trend, support, resistance", type:"vid", src:"ava-chart-explainer-v2-natural-20261230-122658.mp4" },
@@ -337,147 +244,174 @@ const MATERIALS = [
 
 /* ================= elements ================= */
 const $ = id => document.getElementById(id);
-const vidsBox = $("vids"), stage = $("stage"), cap = $("cap"), tagL = $("tagL"), stateTxt = $("stateTxt"),
+const stage = $("stage"), cap = $("cap"), tagL = $("tagL"), stateTxt = $("stateTxt"),
       chatLog = $("chatLog"), selfview = $("selfview"), selfV = $("self"), msgIn = $("msg"),
-      shareLayer = $("shareLayer"), shareImg = $("shareImg"), shareVid = $("shareVid"), shareLbl = $("shareLbl");
-
-const V = {};
-for (const k in CLIPS) {
-  const v = document.createElement("video");
-  v.src = CLIPS[k]; v.preload = "auto"; v.playsInline = true; v.className = "avid";
-  if (k === "idle") { v.loop = true; v.muted = true; }
-  v.addEventListener("ended", () => { if (current === k) clipDone(k); });
-  vidsBox.appendChild(v); V[k] = v;
-}
+      shareLayer = $("shareLayer"), shareImg = $("shareImg"), shareVid = $("shareVid"), shareLbl = $("shareLbl"),
+      vidIdle = $("vidIdle"), vidTalk = $("vidTalk");
 
 /* ================= state ================= */
-let seqIdx = -1, current = null, currentIsSeq = false, pending = [], complete = false, userAnswered = false;
 let sessionOn = false, clientName = "", micOn = true, camOn = false, camStream = null, rec = null;
 let screenStream = null, matActive = null;
+let history = [], thinking = false, speaking = false, ttsAbort = false, currentAudio = null, recRunning = false;
 let t0 = 0, tick = null;
+let speakingTimer = null;
 
 /* ================= helpers ================= */
-function bubble(who, text) {
+function bubble(who, text, sys) {
   const d = document.createElement("div");
-  d.className = "m " + who;
-  if (who === "ava") d.innerHTML = '<span class="who">Eva</span>';
-  else if (who === "you") d.innerHTML = '<span class="who">' + (clientName || "You") + '</span>';
+  d.className = "m " + (sys ? "sys" : who);
+  if (who === "ava" && !sys) d.innerHTML = '<span class="who">' + esc(trainer.name) + '</span>';
+  else if (who === "you" && !sys) d.innerHTML = '<span class="who">' + esc(clientName || "You") + '</span>';
   d.appendChild(document.createTextNode(text));
   chatLog.appendChild(d); chatLog.scrollTop = chatLog.scrollHeight;
 }
+function esc(s) { return String(s).replace(/[&<>"]/g, c => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;" }[c])); }
 function showCap(text) { if (!text) { cap.classList.remove("on"); return; } cap.textContent = text; cap.classList.add("on"); }
-function showOnlyEva(k) { for (const key in V) V[key].classList.toggle("on", key === k); }
+function setTalking(on) {
+  if (on) { vidTalk.classList.add("on"); vidIdle.classList.remove("on"); vidTalk.play().catch(()=>{}); vidIdle.pause(); }
+  else { vidIdle.classList.add("on"); vidTalk.classList.remove("on"); vidIdle.play().catch(()=>{}); vidTalk.pause(); }
+  tagL.classList.toggle("talking", on);
+}
+function setState(t) { stateTxt.textContent = t; }
 
-/* ================= session engine ================= */
-function playClip(id, isSeq) {
-  if (current && V[current] && current !== "idle") { V[current].onended = null; V[current].pause(); }
-  current = id; currentIsSeq = !!isSeq;
-  stopRec();
-  const v = V[id];
-  showOnlyEva(id);
-  v.muted = false; v.loop = false;
-  try { v.currentTime = 0; } catch(e){}
-  v.play().catch(() => { v.muted = false; });
-  if (id !== "idle") {
-    const line = LINES[id] || "";
-    showCap(line); if (line) bubble("ava", line);
-    tagL.classList.add("talking");
-    stateTxt.textContent = "Eva is speaking";
+/* ================= voice (neural UK female) ================= */
+const TTS = t => "https" + "://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob&tl=en-GB&q=" + encodeURIComponent(t);
+function chunkText(text, max) {
+  max = max || 170;
+  const words = text.replace(/\s+/g, " ").trim().split(" ");
+  const parts = []; let cur = "";
+  for (const w of words) {
+    if ((cur + " " + w).trim().length > max) { if (cur) parts.push(cur.trim()); cur = w; }
+    else cur = (cur + " " + w).trim();
   }
-  renderSteps();
+  if (cur) parts.push(cur.trim());
+  return parts;
 }
-function clipDone(k) {
-  if (k === "idle") return;
-  if (pending.length) { playClip(pending.shift(), false); return; }
-  if (currentIsSeq) {
-    const it = SEQ[seqIdx];
-    if (!it.pause && seqIdx < SEQ.length - 1) { seqIdx++; playClip(SEQ[seqIdx].id, true); return; }
-    if (seqIdx === SEQ.length - 1) complete = true;
-  } else if (userAnswered) {
-    userAnswered = false;
-    if (seqIdx >= 0 && seqIdx < SEQ.length - 1) { seqIdx++; playClip(SEQ[seqIdx].id, true); return; }
-    if (seqIdx === SEQ.length - 1) complete = true;
-  }
-  goIdle();
-}
-function goIdle() {
-  current = "idle"; currentIsSeq = false;
-  showOnlyEva("idle");
-  const v = V.idle; v.muted = true; v.loop = true;
-  v.play().catch(()=>{});
-  showCap("");
-  tagL.classList.remove("talking");
-  stateTxt.textContent = complete ? "Session complete — see you next time!" : (micOn ? "Listening — your turn, just talk" : "Muted — unmute to talk");
-  if (sessionOn && micOn && !complete) startRec();
-  renderSteps();
-}
-function nextStep() {
-  if (screenStream) stopScreen();
-  if (matActive !== null) clearMaterial(true);
-  userAnswered = false; pending = [];
-  if (seqIdx < SEQ.length - 1) { seqIdx++; playClip(SEQ[seqIdx].id, true); }
-  else { complete = true; goIdle(); }
-}
-function replayStep() { if (seqIdx >= 0) { if (matActive !== null) clearMaterial(true); playClip(SEQ[seqIdx].id, true); } }
-function jumpToStep(n) {
-  const i = SEQ.findIndex(s => s.step === n);
-  if (i >= 0) { if (matActive !== null) clearMaterial(true); seqIdx = i; complete = false; playClip(SEQ[i].id, true); }
-}
-
-/* ================= steps UI ================= */
-const stepList = $("stepList"), sessProg = $("sessProg"), nextBtn = $("nextBtn");
-STEPS.forEach(st => {
-  const d = document.createElement("div");
-  d.className = "stp"; d.dataset.n = st.n;
-  d.innerHTML = '<div class="num">' + st.n + '</div><div class="t"><b>' + st.title + '</b><span>' + st.hint + '</span></div>';
-  d.onclick = () => jumpToStep(st.n);
-  stepList.appendChild(d);
-});
-function curStep() { return seqIdx >= 0 ? SEQ[seqIdx].step : 0; }
-function renderSteps() {
-  const cs = curStep();
-  let doneMax = complete ? 9 : cs;
-  [...stepList.children].forEach(el => {
-    const n = +el.dataset.n;
-    el.classList.toggle("cur", n === cs && !complete);
-    el.classList.toggle("done", complete || n < doneMax);
-    el.querySelector(".num").textContent = (complete || n < doneMax) ? "✓" : n;
+function sayFallback(t) {
+  return new Promise(res => {
+    try {
+      const u = new SpeechSynthesisUtterance(t); u.lang = "en-GB";
+      const vs = speechSynthesis.getVoices() || [];
+      const v = vs.find(x => /en-GB/i.test(x.lang) && /female|sonia|libby|hazel|google uk/i.test(x.name)) || vs.find(x => /en-GB/i.test(x.lang)) || vs.find(x => /^en/i.test(x.lang));
+      if (v) u.voice = v;
+      u.onend = () => res(); u.onerror = () => res();
+      speechSynthesis.speak(u);
+    } catch(e) { res(); }
   });
-  sessProg.textContent = complete ? "Session complete" : (cs ? "Step " + cs + " of 8" : "Press Next to start");
-  nextBtn.disabled = complete;
-  nextBtn.textContent = complete ? "Done ✓" : (seqIdx < 0 ? "Start ▶" : "Skip ▶ (or just talk)");
 }
-nextBtn.onclick = () => { if (seqIdx < 0) { seqIdx = 0; playClip(SEQ[0].id, true); } else nextStep(); };
-$("replayBtn").onclick = replayStep;
+function playTts(p) {
+  return new Promise(res => {
+    let done = false, wd = null;
+    const finish = () => { if (done) return; done = true; clearTimeout(wd); currentAudio = null; res(); };
+    const a = new Audio(TTS(p));
+    currentAudio = a;
+    a.onended = finish;
+    a.onerror = () => { sayFallback(p).then(finish); };
+    wd = setTimeout(finish, Math.max(8000, p.length * 95));
+    const pr = a.play();
+    if (pr && pr.catch) pr.catch(() => { sayFallback(p).then(finish); });
+  });
+}
+async function speak(text) {
+  if (!sessionOn) return;
+  ttsAbort = false; speaking = true;
+  setTalking(true); setState("Eva is speaking"); showCap(text);
+  const parts = chunkText(text);
+  for (const p of parts) { if (ttsAbort) break; await playTts(p); }
+  speaking = false;
+  if (!ttsAbort) {
+    setTalking(false);
+    showCap("");
+    setState(micOn ? "Listening — your turn, just talk" : "Muted — unmute to talk");
+    startRec();
+  }
+}
+function stopSpeech() {
+  ttsAbort = true;
+  if (currentAudio) { try { currentAudio.pause(); } catch(e){} currentAudio = null; }
+  try { speechSynthesis.cancel(); } catch(e){}
+  speaking = false; setTalking(false);
+}
 
-/* ================= user input ================= */
-function handleUser(text) {
-  text = (text || "").trim(); if (!text) return;
-  bubble("you", text);
-  const t = text.toLowerCase();
-  const qa = QA.find(q => q.re.test(t));
-  const id = qa ? qa.id : "listen"; userAnswered = true;
-  if (current && current !== "idle") pending.push(id); else playClip(id, false);
+/* ================= brain (free LLM) ================= */
+const LLM_URL = "https" + "://text.pollinations.ai/openai";
+async function askEva(text) {
+  history.push({ role: "user", content: text });
+  if (history.length > 16) history = history.slice(-16);
+  const res = await fetch(LLM_URL, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ model: "openai-fast", messages: [{ role: "system", content: SYSTEM.replace(/Eva/g, trainer.name) }].concat(history) })
+  });
+  const j = await res.json();
+  let reply = (j && j.choices && j.choices[0] && j.choices[0].message && j.choices[0].message.content) || "";
+  reply = reply.replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/gu, "").replace(/[*_#`>]+/g, "").replace(/\s+/g, " ").trim();
+  if (!reply) reply = "Sorry, I lost you for a second there — could you say that again?";
+  return reply;
 }
-$("send").onclick = () => { handleUser(msgIn.value); msgIn.value = ""; };
-msgIn.addEventListener("keydown", e => { if (e.key === "Enter") { handleUser(msgIn.value); msgIn.value = ""; } });
-const qBox = $("quick");
-CHIPS.forEach(c => { const b = document.createElement("button"); b.className = "q"; b.textContent = c; b.onclick = () => handleUser(c); qBox.appendChild(b); });
+async function handleUser(text) {
+  text = (text || "").trim(); if (!text || thinking || !sessionOn) return;
+  bubble("you", text);
+  stopRec();
+  thinking = true; setState("Eva is thinking…");
+  let reply;
+  try { reply = await askEva(text); }
+  catch(e) { reply = "Sorry, I didn't quite catch that — could you say that again?"; }
+  thinking = false;
+  history.push({ role: "assistant", content: reply });
+  bubble("ava", reply);
+  await speak(reply);
+}
+
+/* ================= trainers ================= */
+const TRAINERS = {
+  eva: { name:"Eva", idle:"ava-webcam-v4-wan-natural-20261230-123342.mp4", talk:"ava-webcam-v4-greeting-talk-20261230-123407.mp4", photo:"ava-hero-v3-real-20261230-122457.png", greet:"Hi! Lovely to see you. I'm Eva, your CMTrading trainer. Can you hear and see me okay?" },
+  mia: { name:"Mia", idle:"mia-idle-natural-20261230-145803.mp4", talk:"mia-talk-20261230-145856.mp4", photo:"mia-hero-v2-20261230-145444.png", greet:"Hi! Lovely to see you. I'm Mia, your CMTrading trainer. Can you hear and see me okay?" }
+};
+let trainerKey = "eva", trainer = TRAINERS.eva;
+function setTrainer(key) {
+  if (!TRAINERS[key]) key = "eva";
+  trainerKey = key; trainer = TRAINERS[key];
+  vidIdle.src = trainer.idle; vidTalk.src = trainer.talk;
+  const lp = $("lprev"); lp.src = trainer.idle; lp.play().catch(()=>{});
+  tagL.innerHTML = '<span class="spk"></span>' + trainer.name + ' · CMTrading Trainer';
+  msgIn.placeholder = "Message " + trainer.name + "…";
+  const ln = document.querySelector(".lname"); if (ln) ln.innerHTML = "<i></i> " + trainer.name + " — CMTrading Trainer · waiting in the room";
+  document.querySelectorAll(".tcard").forEach(c => { c.style.borderColor = (c.dataset.k === key) ? "#3ddc97" : "#2c313a"; });
+}
+function buildPicker() {
+  const field = $("clientName").closest(".lfield");
+  const wrap = document.createElement("div"); wrap.style.cssText = "margin:0 0 12px;";
+  const lab = document.createElement("div"); lab.textContent = "Choose your trainer"; lab.style.cssText = "font-size:12px;color:#98a0ac;margin-bottom:6px;";
+  const row = document.createElement("div"); row.style.cssText = "display:flex;gap:10px;";
+  for (const k in TRAINERS) {
+    const t = TRAINERS[k];
+    const c = document.createElement("button"); c.type = "button"; c.className = "tcard"; c.dataset.k = k;
+    c.style.cssText = "flex:1;display:flex;align-items:center;gap:9px;padding:7px;border-radius:12px;border:1.5px solid #2c313a;background:#1a1d23;color:#eef0f3;cursor:pointer;text-align:left;";
+    c.innerHTML = '<img src="' + t.photo + '" style="width:52px;height:52px;border-radius:9px;object-fit:cover;object-position:center 20%;flex:0 0 52px;">' +
+                  '<span style="font-size:14px;font-weight:650;line-height:1.25;">' + t.name + '<br><span style="font-weight:400;font-size:11px;color:#98a0ac;">CMTrading trainer</span></span>';
+    c.onclick = () => setTrainer(k);
+    row.appendChild(c);
+  }
+  wrap.appendChild(lab); wrap.appendChild(row);
+  field.parentNode.insertBefore(wrap, field);
+}
 
 /* ================= mic ================= */
 const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
 function startRec() {
-  if (!SR || !micOn || !sessionOn || rec) return;
+  if (!SR || !micOn || !sessionOn || rec || speaking || thinking) return;
   let r;
   try { r = new SR(); } catch(e) { return; }
   rec = r;
   r.lang = "en-GB"; r.continuous = true; r.interimResults = false; r.maxAlternatives = 1;
   r.onresult = ev => { for (let i = ev.resultIndex; i < ev.results.length; i++) if (ev.results[i].isFinal) handleUser(ev.results[i][0].transcript); };
-  r.onend = () => { if (rec === r) { rec = null; if (sessionOn && micOn && current === "idle" && !complete) setTimeout(startRec, 150); } };
+  r.onend = () => { if (rec === r) { rec = null; if (sessionOn && micOn && !speaking && !thinking) setTimeout(startRec, 250); } };
   r.onerror = ev => { if (ev.error === "not-allowed" || ev.error === "service-not-allowed") { rec = null; micOn = false; syncMic(); } };
   try { r.start(); } catch(e) { rec = null; }
 }
-function stopRec() { if (rec) { const r = rec; rec = null; try { r.stop(); } catch(e){} } }function syncMic() { $("micBtn").classList.toggle("off", !micOn); $("micLbl").textContent = micOn ? "Mute" : "Unmute"; }
+function stopRec() { if (rec) { const r = rec; rec = null; try { r.stop(); } catch(e){} } }
+function syncMic() { $("micBtn").classList.toggle("off", !micOn); $("micLbl").textContent = micOn ? "Mute" : "Unmute"; }
 
 /* ================= camera ================= */
 async function startCam() {
@@ -514,36 +448,30 @@ function stopScreen() {
 }
 function shareMaterial(i) {
   if (screenStream) stopScreen();
-  if (current && current !== "idle" && V[current]) { V[current].onended = null; V[current].pause(); current = "idle"; }
-  showOnlyEva("idle"); V.idle.muted = true; V.idle.play().catch(()=>{});
   if (matActive !== null) clearMaterial(true);
   const m = MATERIALS[i]; matActive = i;
   if (m.type === "img") {
     shareImg.src = m.src; shareImg.classList.add("showing"); shareVid.classList.remove("showing");
-    shareLbl.textContent = "Eva is sharing: " + m.title;
+    shareLbl.textContent = trainer.name + " is sharing: " + m.title;
   } else {
     shareImg.classList.remove("showing");
     shareVid.srcObject = null; shareVid.src = m.src; shareVid.muted = false; shareVid.classList.add("showing");
     try { shareVid.currentTime = 0; } catch(e){}
     shareVid.play().catch(()=>{ shareVid.muted = true; shareVid.play().catch(()=>{}); });
     shareVid.onended = () => stopMaterial();
-    shareLbl.textContent = "Eva is sharing a video: " + m.title;
+    shareLbl.textContent = trainer.name + " is sharing a video: " + m.title;
   }
   shareLayer.classList.add("act"); stage.classList.add("sharing");
   $("stopShareBtn").classList.add("on");
-  stateTxt.textContent = "Eva is sharing her screen";
-  showCap(""); tagL.classList.remove("talking");
-  renderSteps();
+  setState(trainer.name + " is sharing her screen");
 }
 function clearMaterial(silent) {
   if (matActive === null) return;
   shareVid.onended = null; shareVid.pause(); shareVid.removeAttribute("src");
   shareImg.classList.remove("showing"); shareVid.classList.remove("showing");
-  matActive = null; $("stopShareBtn").classList.remove("on");
-  shareLayer.classList.remove("act");
-  if (screenStream) { stage.classList.add("sharing"); shareLayer.classList.add("act"); }
-  else { stage.classList.remove("sharing"); }
-  if (!silent) goIdle();
+  matActive = null; $("stopShareBtn").classList.remove("on"); shareLayer.classList.remove("act");
+  if (screenStream) { stage.classList.add("sharing"); shareLayer.classList.add("act"); } else stage.classList.remove("sharing");
+  if (!silent) setState(speaking ? trainer.name + " is speaking" : (micOn ? "Listening — your turn, just talk" : "Muted — unmute to talk"));
 }
 function stopMaterial() { clearMaterial(false); }
 $("stopShareBtn").onclick = stopMaterial;
@@ -557,13 +485,19 @@ MATERIALS.forEach((m, i) => {
   matList.appendChild(d);
 });
 
-/* ================= tabs ================= */
+/* ================= tabs, chips, topics ================= */
 document.querySelectorAll(".tabs button").forEach(b => {
   b.onclick = () => {
     document.querySelectorAll(".tabs button").forEach(x => x.classList.toggle("on", x === b));
     document.querySelectorAll(".tabp").forEach(p => p.classList.toggle("on", p.id === "tab-" + b.dataset.tab));
   };
 });
+const qBox = $("quick");
+CHIPS.forEach(c => { const b = document.createElement("button"); b.className = "q"; b.textContent = c; b.onclick = () => handleUser(c); qBox.appendChild(b); });
+const tpBox = $("topics");
+TOPICS.forEach(t => { const b = document.createElement("button"); b.className = "tp"; b.textContent = t; b.onclick = () => handleUser(t); tpBox.appendChild(b); });
+$("send").onclick = () => { handleUser(msgIn.value); msgIn.value = ""; };
+msgIn.addEventListener("keydown", e => { if (e.key === "Enter") { handleUser(msgIn.value); msgIn.value = ""; } });
 
 /* ================= timer ================= */
 function startTimer() {
@@ -580,6 +514,8 @@ function startTimer() {
   clientName = q.get("client") || "";
   if (clientName) $("clientName").value = clientName;
   $("selfLbl").textContent = clientName || "You";
+  buildPicker();
+  setTrainer(q.get("trainer") || "eva");
 })();
 $("lMic").onclick = e => { e.target.classList.toggle("on"); };
 $("lCam").onclick = e => { e.target.classList.toggle("on"); };
@@ -591,23 +527,25 @@ $("joinBtn").onclick = () => {
   const wantCam = $("lCam").classList.contains("on");
   $("lobby").style.display = "none";
   $("room").classList.add("on");
-  sessionOn = true;
-  bubble("sys", "Eva (CMTRADING) is in the room");
-  bubble("sys", "You joined the meeting" + (clientName ? " — welcome, " + clientName : ""));
+  sessionOn = true; history = []; thinking = false; ttsAbort = false;
+  bubble("sys", trainer.name + " (CMTRADING) is in the room", true);
+  bubble("sys", "You joined the meeting" + (clientName ? " — welcome, " + clientName : ""), true);
   startTimer();
-  micOn = wantMic; syncMic(); startRec();
+  micOn = wantMic; syncMic();
+  try { navigator.mediaDevices.getUserMedia({ audio:true }).then(st => setTimeout(() => st.getTracks().forEach(tr => tr.stop()), 500)).catch(()=>{}); } catch(e){}
   if (wantCam) startCam();
   $("lprev").pause();
-  seqIdx = 0; complete = false; userAnswered = false; pending = [];
-  try { navigator.mediaDevices.getUserMedia({ audio:true }).then(st => setTimeout(() => st.getTracks().forEach(tr => tr.stop()), 400)).catch(()=>{}); } catch(e){}
-  playClip("c01", true);
+  setTalking(false);
+  const g = trainer.greet;
+  history.push({ role: "assistant", content: g });
+  bubble("ava", g);
+  speak(g);
 };
 $("endBtn").onclick = () => {
-  sessionOn = false; stopRec(); clearInterval(tick); stopCam(); stopScreen();
+  sessionOn = false; thinking = false; stopRec(); stopSpeech(); clearInterval(tick); stopCam(); stopScreen();
   if (matActive !== null) clearMaterial(true);
-  for (const k in V) V[k].pause();
-  current = null; pending = []; complete = false; seqIdx = -1; userAnswered = false;
   stage.classList.remove("sharing"); shareLayer.classList.remove("act");
+  vidIdle.pause(); vidTalk.pause();
   $("room").classList.remove("on");
   $("lobby").style.display = "flex";
   $("lprev").play().catch(()=>{});
@@ -615,24 +553,20 @@ $("endBtn").onclick = () => {
 };
 $("micBtn").onclick = () => {
   micOn = !micOn; syncMic();
-  if (micOn) startRec(); else stopRec();
-  if (current === "idle" && sessionOn && !complete) stateTxt.textContent = micOn ? "Listening — talk or type to Eva" : "Muted — unmute to talk";
+  if (micOn) { if (!speaking && !thinking) startRec(); } else stopRec();
+  if (!speaking && !thinking && sessionOn) setState(micOn ? "Listening — your turn, just talk" : "Muted — unmute to talk");
 };
 $("camBtn").onclick = () => { if (camOn) stopCam(); else startCam(); };
 $("screenBtn").onclick = toggleScreen;
 $("slidesBtn").onclick = () => {
   document.querySelector('.tabs button[data-tab="slides"]').click();
   $("side").classList.remove("hide");
-  $("chatBtn").classList.remove("active");
-  $("slidesBtn").classList.add("active");
 };
 $("chatBtn").onclick = () => {
   const side = $("side");
-  const hidden = side.classList.contains("hide");
-  if (hidden) { side.classList.remove("hide"); document.querySelector('.tabs button[data-tab="chat"]').click(); $("chatBtn").classList.add("active"); $("slidesBtn").classList.remove("active"); }
+  if (side.classList.contains("hide")) { side.classList.remove("hide"); document.querySelector('.tabs button[data-tab="chat"]').click(); }
   else side.classList.add("hide");
 };
-renderSteps();
 </script>
 </body>
 </html>
