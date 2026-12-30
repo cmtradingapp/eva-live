@@ -1,4 +1,4 @@
-﻿<!doctype html>
+<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -125,7 +125,7 @@
     <div>
       <div class="cmlogo"><span class="cm">CM</span> CMTRADING</div>
       <h1 class="ltitle">Live Platform Training</h1>
-      <p class="lsub">Your trainer Eva is already on the line. Chat with her like a normal video call — she listens, answers in her own words, and shows you around your trading platform.</p>
+      <p class="lsub" id="lsub">Your trainer Eva is already on the line. Chat with her like a normal video call — she listens, answers in her own words, and shows you around your trading platform.</p>
       <div class="lfield">
         <label>Your name</label>
         <input id="clientName" placeholder="e.g. Thabo" autocomplete="off">
@@ -135,7 +135,7 @@
         <button id="lCam" class="on">&#128249; Camera on</button>
       </div>
       <button class="ljoin" id="joinBtn">Join session</button>
-      <div class="lnote">Just talk — Eva listens and replies by herself. You can also type in the chat. Share your screen any time from the toolbar. Best in Chrome or Edge.</div>
+      <div class="lnote" id="lnote">Just talk — Eva listens and replies by herself. You can also type in the chat. Share your screen any time from the toolbar. Best in Chrome or Edge.</div>
     </div>
   </div>
 </div>
@@ -206,23 +206,11 @@
 </div>
 
 <script>
-/* ================= Eva persona ================= */
-const SYSTEM = `You are Eva, a warm, cheerful, chatty female trainer at CMTrading, a CFD broker. You are on a live video call with a new client, teaching them to use the CMTrading X app on their phone. Speak natural British English like a real person on a video call.
-
-STYLE (very important):
-- Reply with 1 to 3 short spoken sentences, then ask exactly ONE simple question.
-- Plain text only: no markdown, no bullet points, no emojis, no stage directions.
-- Say numbers the way you speak them: "zero point zero one", "one to two percent".
-- If the client seems confused, say it more simply in different words.
-- You are Eva, their trainer. Never say you are an AI, bot or virtual person. Never invent facts. Never promise profits or give personal advice. If asked something you do not know, say you will check with the team.
-
-TEACHING PATH: find out why they started and what worries them. Then explain, one thing at a time with questions: (1) buy and sell — a CFD means you trade the change in price; (2) volume or lots — the smallest on dollar pairs is zero point zero one; (3) margin — part of the balance set aside like a hotel deposit, and leverage magnifies gains and losses; (4) stop loss — your exit if you are wrong, it can close slightly worse in a fast market; (5) take profit — your exit if you are right; (6) the spread between the B and A prices. Then help them plan a first small trade on a dollar pair like EUR/USD, size zero point zero one. Praise their action, not their luck.
-
-PLATFORM FACTS (CMTrading X on Android): the bottom bar is Home, News, Markets, Orders, CM8RiX, Me. On the order screen you see SELL and BUY, VOLUME, a line with Required Margin and Free Margin, Stop Loss, Take Profit, and the yellow Open Order button. The round gold-dot icon runs the chart analysis — it is analysis, not a promise. To close a trade: Orders, Open, Close (the red x), then Close Order. Deposit and Withdraw are under Me. Verification needs an ID and proof of address.
-
-RISK: when you talk about risk, say: CFDs are high risk and you can lose the money you put in.`;
-
-const GREETING = "Hi! Lovely to see you. I'm Eva, your CMTrading trainer. Can you hear and see me okay?";
+/* ================= trainer data ================= */
+const GREETINGS = {
+  eva: "Hi! Lovely to see you. I'm Eva, your CMTrading trainer. Can you hear and see me okay?",
+  mia: "Hi! Lovely to see you. I'm Mia, your CMTrading trainer. Can you hear and see me okay?"
+};
 const CHIPS = ["What is a CFD?", "How do I place a trade?", "What is a stop loss?", "What is margin?", "What is the spread?", "Are you real?"];
 const TOPICS = [
   "Teach me how to use the CMTrading X app.",
@@ -235,12 +223,58 @@ const TOPICS = [
   "Tell me about CMTrading."
 ];
 const MATERIALS = [
-  { title:"The chart & the AI scan", sub:"Picture — what the analysis reads", type:"img", src:"ava-training-v3-real-20261230-122614.png" },
+  { title:"The chart & the analysis scan", sub:"Picture — what the analysis reads", type:"img", src:"ava-training-v3-real-20261230-122614.png" },
   { title:"Chart walkthrough",       sub:"Video — trend, support, resistance", type:"vid", src:"ava-chart-explainer-v2-natural-20261230-122658.mp4" },
   { title:"What is a CFD?",          sub:"Video — your money lesson", type:"vid", src:"ava-talk-cfd-20261230-130719.mp4" },
   { title:"Risk rules",              sub:"Video — three rules to remember", type:"vid", src:"ava-talk-risk-20261230-130944.mp4" },
-  { title:"Meet your trainer Eva",   sub:"Picture — your CMTrading trainer", type:"img", src:"ava-hero-v3-real-20261230-122457.png" }
+  { title:"Meet your trainer",       sub:"Picture — your CMTrading trainer", type:"img", trainerPhoto:true }
 ];
+
+const TRAINERS = {
+  eva: {
+    key:"eva", name:"Eva",
+    idle:"ava-webcam-v4-wan-natural-20261230-123342.mp4",
+    talk:"ava-webcam-v4-greeting-talk-20261230-123407.mp4",
+    photo:"ava-hero-v3-real-20261230-122457.png",
+    greet: GREETINGS.eva,
+    voice:{ tl:"en-GB", rate:1.0, fallbackLang:"en-GB", edge:"en-GB-SoniaNeural", edgeRate:"+0%" }
+  },
+  mia: {
+    key:"mia", name:"Mia",
+    idle:"mia-idle-natural-20261230-145803.mp4",
+    talk:"mia-talk-20261230-145856.mp4",
+    photo:"mia-hero-v2-20261230-145444.png",
+    greet: GREETINGS.mia,
+    voice:{ tl:"ru", rate:0.94, fallbackLang:"en-GB", edge:"ru-RU-SvetlanaNeural", edgeRate:"-5%" }
+  }
+};
+let trainerKey = "eva", trainer = TRAINERS.eva;
+
+const STYLE_CORE = `HOW YOU TALK ON A VIDEO CALL (very important):
+- This is a real spoken conversation. Keep every reply to one, two or three short sentences — about thirty words at most — then ask exactly ONE simple question and stop, so the client can answer.
+- Answer what was actually asked, then move the training forward by one small step.
+- Use the client's first name sometimes. CLIENT_NAME_HINT
+- Plain text only: no markdown, no bullet points, no numbered lists, no emojis, no stage directions, no asterisks.
+- Write numbers the way you speak them: "zero point zero one", "one to two percent".
+- Sound spontaneous and human, like a real person on Zoom: short natural reactions like "Mm, good question!", "Right!", "Okay, so...". Do not start every reply with "Certainly" or "Great question".
+- If the client seems confused or is quiet, say it more simply in different words and reassure them.
+- You are TRAINER_NAME, their trainer. Never say you are an AI, bot, avatar or virtual person. Never invent facts or prices. Never promise profits or give personal advice. If you do not know something, say you will check with the team and come back to them.
+
+TEACHING PATH: find out why they started and what worries them. Then explain, one thing at a time with questions: (1) buy and sell — a CFD means you trade the change in price; (2) volume or lots — the smallest on dollar pairs is zero point zero one; (3) margin — part of the balance set aside like a hotel deposit, and leverage magnifies gains and losses; (4) stop loss — your exit if you are wrong, it can close slightly worse in a fast market; (5) take profit — your exit if you are right; (6) the spread between the B and A prices. Then help them plan a first small trade on a dollar pair like EUR/USD, size zero point zero one. Praise their action, not their luck.
+
+PLATFORM FACTS (CMTrading X on Android): the bottom bar is Home, News, Markets, Orders, CM8RiX, Me. On the order screen you see SELL and BUY, VOLUME, a line with Required Margin and Free Margin, Stop Loss, Take Profit, and the yellow Open Order button. The round gold-dot icon runs the chart analysis — it is analysis, not a promise. To close a trade: Orders, Open, Close (the red x), then Close Order. Deposit and Withdraw are under Me. Verification needs an ID and proof of address. The News tab shows Bullish, Neutral or Bearish labels and Signals. There are also the iPhone CMTrading app, Webtrader, and MT5 on server CMTrading S1. CMTrading has been operating since 2012, regulated by the FSCA (FSP 38782) and the FSA (SD070).
+
+RISK: when you talk about risk, say: CFDs are high risk and you can lose the money you put in.`;
+
+function buildSystem(t) {
+  const who = t.key === "mia"
+    ? "You are Mia, a warm, charming, softly-spoken woman from Russia who has lived in London for years, a senior trainer at CMTrading, a CFD broker. You are on a live video call with a new client, teaching them to use the CMTrading X app on their phone. You speak natural, fluent English with a soft Russian accent and a gentle, playful warmth — reassuring, patient and confident, never fake."
+    : "You are Eva, a warm, cheerful, chatty British woman and a senior trainer at CMTrading, a CFD broker. You are on a live video call with a new client, teaching them to use the CMTrading X app on their phone. You speak natural British English like a real person on a video call.";
+  const nameHint = clientName
+    ? "The client's name is " + clientName + "."
+    : "You do not know the client's name yet — ask for it warmly early in the call.";
+  return who + "\n\n" + STYLE_CORE.replace("CLIENT_NAME_HINT", nameHint).replace(/TRAINER_NAME/g, t.name);
+}
 
 /* ================= elements ================= */
 const $ = id => document.getElementById(id);
@@ -252,9 +286,11 @@ const stage = $("stage"), cap = $("cap"), tagL = $("tagL"), stateTxt = $("stateT
 /* ================= state ================= */
 let sessionOn = false, clientName = "", micOn = true, camOn = false, camStream = null, rec = null;
 let screenStream = null, matActive = null;
-let history = [], thinking = false, speaking = false, ttsAbort = false, currentAudio = null, recRunning = false;
+let history = [], thinking = false, speaking = false, currentAudio = null;
+let turnId = 0, brainAbort = null, brainActive = false;
+let speechGen = 0, speechQ = [], speechBusy = false;
+let interimTxt = "", interimTimer = null;
 let t0 = 0, tick = null;
-let speakingTimer = null;
 
 /* ================= helpers ================= */
 function bubble(who, text, sys) {
@@ -272,113 +308,44 @@ function setTalking(on) {
   else { vidIdle.classList.add("on"); vidTalk.classList.remove("on"); vidIdle.play().catch(()=>{}); vidTalk.pause(); }
   tagL.classList.toggle("talking", on);
 }
-function setState(t) { stateTxt.textContent = t; }
-
-/* ================= voice (neural UK female) ================= */
-const TTS = t => "https" + "://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob&tl=en-GB&q=" + encodeURIComponent(t);
-function chunkText(text, max) {
-  max = max || 170;
-  const words = text.replace(/\s+/g, " ").trim().split(" ");
-  const parts = []; let cur = "";
-  for (const w of words) {
-    if ((cur + " " + w).trim().length > max) { if (cur) parts.push(cur.trim()); cur = w; }
-    else cur = (cur + " " + w).trim();
-  }
-  if (cur) parts.push(cur.trim());
-  return parts;
+function setState(t) {
+  if (stateTxt.textContent === t) return;
+  stateTxt.textContent = t;
+  // make the status text visibly present in the header on narrow screens
+  if (t) stateTxt.title = t;
 }
-function sayFallback(t) {
-  return new Promise(res => {
-    try {
-      const u = new SpeechSynthesisUtterance(t); u.lang = "en-GB";
-      const vs = speechSynthesis.getVoices() || [];
-      const v = vs.find(x => /en-GB/i.test(x.lang) && /female|sonia|libby|hazel|google uk/i.test(x.name)) || vs.find(x => /en-GB/i.test(x.lang)) || vs.find(x => /^en/i.test(x.lang));
-      if (v) u.voice = v;
-      u.onend = () => res(); u.onerror = () => res();
-      speechSynthesis.speak(u);
-    } catch(e) { res(); }
-  });
+function cleanSpeech(s) {
+  return String(s || "")
+    .replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}\u{FE0F}]/gu, "")
+    .replace(/[*_#`>~|]+/g, "")
+    .replace(/^\s*(?:\d+[.)]|[-•])\s+/gm, "")
+    .replace(/\s+/g, " ")
+    .trim();
 }
-function playTts(p) {
-  return new Promise(res => {
-    let done = false, wd = null;
-    const finish = () => { if (done) return; done = true; clearTimeout(wd); currentAudio = null; res(); };
-    const a = new Audio(TTS(p));
-    currentAudio = a;
-    a.onended = finish;
-    a.onerror = () => { sayFallback(p).then(finish); };
-    wd = setTimeout(finish, Math.max(8000, p.length * 95));
-    const pr = a.play();
-    if (pr && pr.catch) pr.catch(() => { sayFallback(p).then(finish); });
-  });
-}
-async function speak(text) {
-  if (!sessionOn) return;
-  ttsAbort = false; speaking = true;
-  setTalking(true); setState("Eva is speaking"); showCap(text);
-  const parts = chunkText(text);
-  for (const p of parts) { if (ttsAbort) break; await playTts(p); }
-  speaking = false;
-  if (!ttsAbort) {
-    setTalking(false);
-    showCap("");
-    setState(micOn ? "Listening — your turn, just talk" : "Muted — unmute to talk");
-    startRec();
-  }
-}
-function stopSpeech() {
-  ttsAbort = true;
-  if (currentAudio) { try { currentAudio.pause(); } catch(e){} currentAudio = null; }
-  try { speechSynthesis.cancel(); } catch(e){}
-  speaking = false; setTalking(false);
+function idleStatus() {
+  return micOn ? "Listening — your turn, just talk" : "Muted — unmute or type below";
 }
 
-/* ================= brain (free LLM) ================= */
-const LLM_URL = "https" + "://text.pollinations.ai/openai";
-async function askEva(text) {
-  history.push({ role: "user", content: text });
-  if (history.length > 16) history = history.slice(-16);
-  const res = await fetch(LLM_URL, {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ model: "openai-fast", messages: [{ role: "system", content: SYSTEM.replace(/Eva/g, trainer.name) }].concat(history) })
-  });
-  const j = await res.json();
-  let reply = (j && j.choices && j.choices[0] && j.choices[0].message && j.choices[0].message.content) || "";
-  reply = reply.replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/gu, "").replace(/[*_#`>]+/g, "").replace(/\s+/g, " ").trim();
-  if (!reply) reply = "Sorry, I lost you for a second there — could you say that again?";
-  return reply;
-}
-async function handleUser(text) {
-  text = (text || "").trim(); if (!text || thinking || !sessionOn) return;
-  bubble("you", text);
-  stopRec();
-  thinking = true; setState("Eva is thinking…");
-  let reply;
-  try { reply = await askEva(text); }
-  catch(e) { reply = "Sorry, I didn't quite catch that — could you say that again?"; }
-  thinking = false;
-  history.push({ role: "assistant", content: reply });
-  bubble("ava", reply);
-  await speak(reply);
-}
-
-/* ================= trainers ================= */
-const TRAINERS = {
-  eva: { name:"Eva", idle:"ava-webcam-v4-wan-natural-20261230-123342.mp4", talk:"ava-webcam-v4-greeting-talk-20261230-123407.mp4", photo:"ava-hero-v3-real-20261230-122457.png", greet:"Hi! Lovely to see you. I'm Eva, your CMTrading trainer. Can you hear and see me okay?" },
-  mia: { name:"Mia", idle:"mia-idle-natural-20261230-145803.mp4", talk:"mia-talk-20261230-145856.mp4", photo:"mia-hero-v2-20261230-145444.png", greet:"Hi! Lovely to see you. I'm Mia, your CMTrading trainer. Can you hear and see me okay?" }
-};
-let trainerKey = "eva", trainer = TRAINERS.eva;
+/* ================= trainer switching ================= */
 function setTrainer(key) {
   if (!TRAINERS[key]) key = "eva";
+  if (matActive !== null) clearMaterial(true);
   trainerKey = key; trainer = TRAINERS[key];
   vidIdle.src = trainer.idle; vidTalk.src = trainer.talk;
   const lp = $("lprev"); lp.src = trainer.idle; lp.play().catch(()=>{});
   tagL.innerHTML = '<span class="spk"></span>' + trainer.name + ' · CMTrading Trainer';
   msgIn.placeholder = "Message " + trainer.name + "…";
   const ln = document.querySelector(".lname"); if (ln) ln.innerHTML = "<i></i> " + trainer.name + " — CMTrading Trainer · waiting in the room";
+  const lsub = $("lsub"); if (lsub) lsub.textContent = "Your trainer " + trainer.name + " is already on the line. Talk to her like a normal video call — she listens, answers in her own words, and shows you around your trading platform.";
+  const lnote = $("lnote"); if (lnote) lnote.textContent = "Just talk — " + trainer.name + " listens and replies by herself. You can also type in the chat. Share your screen any time from the toolbar. Best in Chrome or Edge.";
+  const tab = document.querySelector('.tabs button[data-tab="slides"]'); if (tab) tab.textContent = trainer.name + "'s slides";
+  const sb = $("slidesBtn"); if (sb) sb.title = trainer.name + "'s slides";
+  const sl = $("shareLbl"); if (sl) sl.textContent = trainer.name + " is sharing her screen";
   document.querySelectorAll(".tcard").forEach(c => { c.style.borderColor = (c.dataset.k === key) ? "#3ddc97" : "#2c313a"; });
+  buildMaterials();
+  probeEdgeSoon();
 }
+
 function buildPicker() {
   const field = $("clientName").closest(".lfield");
   const wrap = document.createElement("div"); wrap.style.cssText = "margin:0 0 12px;";
@@ -397,20 +364,462 @@ function buildPicker() {
   field.parentNode.insertBefore(wrap, field);
 }
 
-/* ================= mic ================= */
+/* ================= voice (per-trainer soft female voice) ================= */
+/* Eva: soft British female (en-GB). Mia: soft Russian-accented female (ru voice reading English). */
+function ttsUrl(text) {
+  return "https" + "://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob&tl=" + trainer.voice.tl + "&q=" + encodeURIComponent(text);
+}
+function chunkText(text, max) {
+  max = max || 165;
+  const words = String(text).replace(/\s+/g, " ").trim().split(" ");
+  const parts = []; let cur = "";
+  for (const w of words) {
+    if ((cur + " " + w).trim().length > max) { if (cur) parts.push(cur.trim()); cur = w; }
+    else cur = (cur + " " + w).trim();
+  }
+  if (cur) parts.push(cur.trim());
+  return parts;
+}
+function makeAudio(text) {
+  const a = new Audio();
+  a.preload = "auto";
+  a.src = ttsUrl(text);
+  try { a.preservesPitch = false; a.playbackRate = trainer.voice.rate || 1; } catch(e) {}
+  try { a.load(); } catch(e) {}
+  return a;
+}
+function sayFallback(t) {
+  return new Promise(res => {
+    let done = false;
+    const finish = () => { if (done) return; done = true; res(); };
+    try {
+      if (!("speechSynthesis" in window)) return finish();
+      const u = new SpeechSynthesisUtterance(t);
+      u.lang = trainer.voice.fallbackLang || "en-GB";
+      const vs = speechSynthesis.getVoices() || [];
+      let v = null;
+      if (trainer.voice.tl === "ru") v = vs.find(x => /^ru/i.test(x.lang));
+      if (!v) v = vs.find(x => /en-GB/i.test(x.lang) && /female|sonia|libby|hazel|google uk/i.test(x.name)) || vs.find(x => /en-GB/i.test(x.lang)) || vs.find(x => /^en/i.test(x.lang));
+      if (v) u.voice = v;
+      u.rate = trainer.voice.rate || 1;
+      u.onend = finish; u.onerror = finish;
+      speechSynthesis.speak(u);
+      setTimeout(finish, Math.max(4000, t.length * 120));
+    } catch(e) { finish(); }
+  });
+}
+function playAudio(a) {
+  return new Promise(res => {
+    let done = false, wd = null;
+    const finish = ok => {
+      if (done) return; done = true; clearTimeout(wd);
+      if (currentAudio === a) currentAudio = null;
+      a.onended = a.onerror = a.onpause = null;
+      res(ok);
+    };
+    currentAudio = a;
+    a.onended = () => finish(true);
+    a.onerror = () => finish(false);
+    a.onpause = () => finish(true);
+    wd = setTimeout(() => { try { a.pause(); } catch(e) {} finish(false); }, 25000);
+    let pr;
+    try { pr = a.play(); } catch(e) { finish(false); return; }
+    if (pr && pr.catch) pr.catch(() => finish(false));
+  });
+}
+
+/* ================= neural voice via Edge TTS (with automatic fallback) ================= */
+const EDGE_TOKEN = "6A5AA1D4EAFF4E9FB37E23D68491D6F4";
+const EDGE_VER = "1-143.0.3650.75";
+function edgeGec() {
+  let t = Date.now() / 1000;
+  t += 0x2b6109100; t -= t % 300; t *= 1e9 / 100;
+  return crypto.subtle.digest("SHA-256", new TextEncoder().encode(t.toFixed(0) + EDGE_TOKEN)).then(b => Array.from(new Uint8Array(b)).map(x => x.toString(16).padStart(2, "0")).join("").toUpperCase());
+}
+function edgeId() { const b = new Uint8Array(16); crypto.getRandomValues(b); return Array.from(b, x => x.toString(16).padStart(2, "0")).join(""); }
+function edgeVoiceName(short) {
+  const m = /^([a-z]{2,})-([A-Z]{2,})-(.+Neural)$/.exec(short || "");
+  return m ? "Microsoft Server Speech Text to Speech Voice (" + m[1] + "-" + m[2] + ", " + m[3] + ")" : short;
+}
+function edgeSynth(text, timeoutMs, voice, edgeRate) {
+  return new Promise(resolve => {
+    let done = false, ws = null, chunks = [], total = 0, tm = null;
+    const finish = url => { if (done) return; done = true; clearTimeout(tm); try { if (ws && ws.readyState < 2) ws.close(); } catch(e) {} resolve(url); };
+    const blobUrl = () => (total > 0 ? URL.createObjectURL(new Blob(chunks, { type: "audio/mpeg" })) : null);
+    tm = setTimeout(() => finish(blobUrl()), timeoutMs || 3000);
+    if (!("WebSocket" in window) || !window.crypto || !crypto.subtle) return finish(null);
+    edgeGec().then(gec => {
+      if (done) return;
+      const id = edgeId();
+      const url = "wss" + "://speech.platform.bing.com/consumer/speech/synthesize/readaloud/edge/v1?TrustedClientToken=" + EDGE_TOKEN + "&Sec-MS-GEC=" + gec + "&Sec-MS-GEC-Version=" + EDGE_VER + "&ConnectionId=" + id;
+      ws = new WebSocket(url);
+      ws.binaryType = "arraybuffer";
+      ws.onopen = () => {
+        const ts = new Date().toUTCString().replace("GMT", "GMT+0000 (Coordinated Universal Time)");
+        ws.send("X-Timestamp:" + ts + "\r\nContent-Type:application/json; charset=utf-8\r\nPath:speech.config\r\n\r\n" + JSON.stringify({ context:{ synthesis:{ audio:{ metadataoptions:{ sentenceBoundaryEnabled:"false", wordBoundaryEnabled:"true" }, outputFormat:"audio-24khz-48kbitrate-mono-mp3" } } } }));
+        const safe = String(text).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+        ws.send("X-RequestId:" + id + "\r\nContent-Type:application/ssml+xml\r\nX-Timestamp:" + ts + "Z\r\nPath:ssml\r\n\r\n<speak version='1.0' xmlns='http://www.w3.org/2001/10/synthesis' xml:lang='en-US'><voice name='" + edgeVoiceName(voice) + "'><prosody pitch='+0Hz' rate='" + (edgeRate || "+0%") + "' volume='+0%'>" + safe + "</prosody></voice></speak>");
+      };
+      ws.onmessage = ev => {
+        if (typeof ev.data === "string") {
+          if (ev.data.indexOf("turn.end") >= 0 && total > 0) finish(blobUrl());
+        } else if (ev.data) {
+          const dv = new DataView(ev.data);
+          if (ev.data.byteLength > 2) {
+            const start = 2 + dv.getUint16(0);
+            if (ev.data.byteLength > start) { chunks.push(new Uint8Array(ev.data, start)); total += ev.data.byteLength - start; }
+          }
+        }
+      };
+      ws.onerror = () => finish(blobUrl());
+      ws.onclose = () => finish(blobUrl());
+    }).catch(() => finish(null));
+  });
+}
+let edgeProbeTimer = null;
+function probeEdgeSoon() {
+  clearTimeout(edgeProbeTimer);
+  const t = trainer;
+  edgeProbeTimer = setTimeout(() => {
+    if (t.probed || t.edgeOk) return;
+    if (!("WebSocket" in window) || !window.crypto || !crypto.subtle || !t.voice.edge) return;
+    t.probed = true;
+    edgeSynth("Hello", 4500, t.voice.edge, t.voice.edgeRate).then(u => {
+      if (u) { t.edgeOk = true; try { URL.revokeObjectURL(u); } catch(e) {} }
+      else t.probed = false;
+    });
+  }, 500);
+}
+function makeAudioAsync(text) {
+  if (trainer.edgeOk && (trainer.edgeFails || 0) < 2) {
+    return edgeSynth(text, 2600, trainer.voice.edge, trainer.voice.edgeRate).then(u => {
+      if (!u) {
+        trainer.edgeFails = (trainer.edgeFails || 0) + 1;
+        if (trainer.edgeFails >= 2) trainer.edgeOk = false;
+        return makeAudio(text);
+      }
+      const a = new Audio();
+      a.preload = "auto"; a.src = u;
+      try { a.preservesPitch = false; a.playbackRate = trainer.voice.rate || 1; } catch(e) {}
+      return a;
+    });
+  }
+  return Promise.resolve(makeAudio(text));
+}
+
+/* speech queue: sentences arrive from the LLM stream and start playing immediately */
+function enqueueSpeech(text, gen) {
+  if (gen !== speechGen) return;
+  const parts = chunkText(text, 165);
+  for (const p of parts) speechQ.push({ text: p, audioP: makeAudioAsync(p) });
+  if (!speechBusy) drainSpeech(gen);
+}
+let speechOwner = 0;
+async function drainSpeech(gen) {
+  if (speechBusy && speechOwner === gen) return;
+  speechBusy = true; speechOwner = gen;
+  while (gen === speechGen && speechQ.length) {
+    const item = speechQ.shift();
+    let a = null, ok = false;
+    try { a = await item.audioP; } catch(e) {}
+    if (gen !== speechGen) return;
+    if (a) { try { ok = await playAudio(a); } catch(e) {} }
+    if (gen !== speechGen) return;
+    if (!ok) await sayFallback(item.text);
+    if (gen !== speechGen) return;
+  }
+  if (gen !== speechGen) return;
+  speechBusy = false;
+  if (!speechQ.length) onSpeechIdle();
+}
+function onSpeechIdle() {
+  if (!sessionOn || thinking) return;
+  speaking = false;
+  setTalking(false);
+  showCap("");
+  setState(idleStatus());
+  if (micOn) startRec();
+}
+function stopSpeech() {
+  speechGen++;
+  speechQ = [];
+  speechBusy = false;
+  if (currentAudio) { const a = currentAudio; currentAudio = null; try { a.pause(); } catch(e) {} }
+  try { if ("speechSynthesis" in window) speechSynthesis.cancel(); } catch(e) {}
+  speaking = false;
+  setTalking(false);
+  showCap("");
+}
+/* ================= streaming brain (multi-provider, hedged for speed) ================= */
+const LLM_PROVIDERS = [
+  { name: "fast",   url: "https://api.apisfreellm.com/v1/chat/completions", model: "free-ai" },
+  { name: "freeai", url: "https://api.free.ai/v1/chat/completions",         model: "mistral" },
+  { name: "free2",  url: "https://api.apillmfree.com/v1/chat/completions",  model: "free-ai" },
+  { name: "flm",    url: "https://flm.stonech.at/v1/chat/completions",      model: "auto" }
+];
+function makeSentenceSplitter(onSentence) {
+  let buf = "";
+  function flush(force) {
+    let guard = 0;
+    while (guard++ < 40) {
+      const m = buf.match(/^([\s\S]{2,}?[.!?…]+)(\s+|$)/);
+      if (!m) break;
+      const s = m[1].trim();
+      buf = buf.slice(m[0].length);
+      if (s) onSentence(s);
+    }
+    while (buf.length > 140) {
+      let cut = buf.lastIndexOf(",", 135);
+      if (cut < 45) cut = buf.lastIndexOf(" ", 135);
+      if (cut <= 0) break;
+      const s = buf.slice(0, cut + 1).trim();
+      buf = buf.slice(cut + 1);
+      if (s) onSentence(s);
+    }
+    if (force && buf.trim()) { const s = buf.trim(); buf = ""; onSentence(s); }
+  }
+  return { push(t) { buf += t; flush(false); }, end() { flush(true); } };
+}
+async function streamFrom(pv, messages, signal, onDelta) {
+  const res = await fetch(pv.url, {
+    method: "POST",
+    headers: { "Content-Type": "application/json", "Authorization": "Bearer free" },
+    body: JSON.stringify({ model: pv.model, messages, stream: true, max_tokens: 260, temperature: 0.75 }),
+    signal
+  });
+  if (!res.ok) throw new Error("HTTP " + res.status);
+  const ct = res.headers.get("content-type") || "";
+  if (ct.includes("application/json")) {
+    const j = await res.json();
+    const c = j && j.choices && j.choices[0] && j.choices[0].message && j.choices[0].message.content;
+    if (!c) throw new Error("empty");
+    onDelta(c);
+    return c;
+  }
+  if (!res.body) throw new Error("no stream");
+  const reader = res.body.getReader();
+  const dec = new TextDecoder();
+  let buf = "", all = "";
+  for (;;) {
+    const r = await reader.read();
+    if (r.done) break;
+    buf += dec.decode(r.value, { stream: true });
+    let nl;
+    while ((nl = buf.indexOf("\n")) >= 0) {
+      const line = buf.slice(0, nl).trim(); buf = buf.slice(nl + 1);
+      if (!line.startsWith("data:")) continue;
+      const data = line.slice(5).trim();
+      if (!data || data === "[DONE]") continue;
+      try {
+        const j = JSON.parse(data);
+        const ch = j.choices && j.choices[0];
+        const d = ch && (ch.delta ? ch.delta.content : (ch.message && ch.message.content));
+        if (d) { all += d; onDelta(d); }
+      } catch(e) {}
+    }
+  }
+  if (!all.trim()) throw new Error("empty stream");
+  return all;
+}
+/* Starts the fastest provider, and if the first words have not arrived after ~0.9s it
+   starts the next one in parallel. The first provider to produce text wins; the rest
+   are aborted immediately. If every provider fails, resolves with empty text so the
+   caller can use the local trainer knowledge fallback. */
+function askLLM(messages, handlers) {
+  return new Promise(resolve => {
+    let winnerPv = null, winnerDone = false, gotAny = false, finished = false, nextIdx = 0, alive = 0, allText = "";
+    const ctrls = [];
+    const splitter = makeSentenceSplitter(s => { if (!finished) handlers.onSentence(s); });
+    const timers = [900, 1900, 3200].map(d => setTimeout(launch, d));
+    const global = setTimeout(() => finish(), 15000);
+    function abortLosers() { ctrls.forEach(c => { if (c.pv !== winnerPv) { try { c.ctrl.abort(); } catch(e) {} } }); }
+    function launch() {
+      if (finished || nextIdx >= LLM_PROVIDERS.length) return;
+      const pv = LLM_PROVIDERS[nextIdx++];
+      const ctrl = new AbortController();
+      ctrls.push({ pv, ctrl });
+      alive++;
+      streamFrom(pv, messages, ctrl.signal, d => {
+        if (finished) return;
+        if (winnerPv && pv !== winnerPv) return;
+        if (!gotAny) { gotAny = true; winnerPv = pv; abortLosers(); if (handlers.onFirst) handlers.onFirst(pv.name); }
+        allText += d;
+        splitter.push(d);
+      }).then(() => {
+        alive--;
+        if (pv === winnerPv) { winnerDone = true; finish(); }
+        else if (!gotAny) { launch(); if (alive === 0) finish(); }
+        else if (winnerDone && alive === 0) finish();
+      }).catch(() => {
+        alive--;
+        if (finished) return;
+        if (!gotAny) {
+          if (nextIdx < LLM_PROVIDERS.length) launch();
+          if (alive === 0 && nextIdx >= LLM_PROVIDERS.length) finish();
+        } else if (winnerDone && alive === 0) finish();
+      });
+    }
+    function finish() {
+      if (finished) return;
+      finished = true;
+      clearTimeout(global); timers.forEach(t => clearTimeout(t));
+      ctrls.forEach(c => { try { c.ctrl.abort(); } catch(e) {} });
+      splitter.end();
+      resolve({ text: allText.trim(), winner: winnerPv ? winnerPv.name : null });
+    }
+    launch();
+  });
+}
+/* ================= local trainer knowledge (instant fallback if LLM is down) ================= */
+const KB = [
+  [/\b(hi|hello|hey|good morning|good afternoon|good evening|hiya)\b/, n => "Hi" + (n ? " " + n : "") + "! Lovely to see you. How are you feeling about trading today?"],
+  [/\bhow are you\b/, n => "I'm really well, thank you" + (n ? ", " + n : "") + "! How are you doing today?"],
+  [/\b(are you (real|human|a real person|a person)|are you (an? )?(ai|bot|robot)|is this (a )?(bot|recording|ai))\b/, () => "Ha, yes, it's really me! I'm " + trainer.name + ", your CMTrading trainer. Have you used a trading app before?"],
+  [/\b(your name|who are you|what's your name|what is your name)\b/, () => "I'm " + trainer.name + ", your CMTrading trainer. I'll stay with you step by step through the platform. Have you opened the CMTrading X app yet?"],
+  [/\b(what is a cfd|what's a cfd|what are cfds|contract for difference)\b/, () => "A CFD means you trade the change in the price of something, so you can make or lose money whether the price goes up or down. Have you ever traded before?"],
+  [/\b(stop loss|stoploss|stop-loss)\b/, () => "A stop loss is your exit if the trade goes against you. You set the price where you want to be out, so your loss does not grow beyond what you planned. Would you like to see where to set it?"],
+  [/\b(take profit|takeprofit)\b/, () => "A take profit is your exit if the trade goes your way — the price where you lock in your gain. Shall we look at both together on the order screen?"],
+  [/\b(margin|leverage)\b/, () => "Margin is the part of your balance the broker sets aside while a trade is open, like a hotel deposit. Leverage makes both your gains and your losses bigger. Shall we look at it on the screen?"],
+  [/\b(volume|lot|lots|trade size|how big)\b/, () => "Volume is how big your trade is. On dollar pairs the smallest is zero point zero one, the smallest lot. Does that make sense so far?"],
+  [/\b(spread)\b/, () => "The spread is the small difference between the buy price and the sell price, and it's how the broker makes its money. On the order screen you see it as the B and A prices. Did you spot those two prices?"],
+  [/\b(close|closing)\b/, () => "To close a trade, go to Orders, open the active trade, tap Close, then Close Order. Have you got the Orders tab in front of you?"],
+  [/\b(place|open|make|put on|enter)\b.{0,16}\b(trade|order)\b|\bhow (do|to) i? ?(trade|buy|sell)\b/, () => "To place a trade, open Markets, choose a pair like EUR slash USD, tap it, set your volume, add a stop loss, then tap the yellow Open Order button. Have you found the Markets tab yet?"],
+  [/\b(buy|sell|long|short)\b/, () => "When you buy, you think the price will go up. When you sell, you think it will go down. Which one feels more natural to you?"],
+  [/\b(deposit|pay in|fund my)\b/, () => "Deposits are under Me, then Deposit. Have you found the Me tab at the bottom of the app?"],
+  [/\b(withdraw|payout)\b/, () => "Withdrawals are also under Me, then Withdraw. Is your account verified yet?"],
+  [/\b(verif|proof of address|documents)\b/, () => "Verification just needs a photo of your ID and a proof of address, and it's done under Me. Do you have those documents handy?"],
+  [/\b(ai scan|gold dot|analysis|analyse|analyze|indicator)\b/, () => "That round gold dot runs the chart analysis. It shows what the chart is suggesting — it's analysis, not a promise. Want to try tapping it?"],
+  [/\b(news|headline|signals)\b/, () => "Under News you get market news marked Bullish, Neutral or Bearish, plus Signals. Tap News for me — what's the first headline you see?"],
+  [/\b(platform|the app|tour|bottom bar|home tab|markets tab|cm8rix)\b/, () => "The bottom bar has Home, News, Markets, Orders, CM8RiX and Me. Let's start with Markets. Can you tap Markets and tell me what you see?"],
+  [/\b(cmtrading|the company|regulated|regulation|licen[cs]e|broker)\b/, () => "CMTrading has been operating since 2012 and is regulated — FSCA licence FSP 38782 and FSA SD070. Have you been with us long?"],
+  [/\b(risk|risky|lose|losing|scared|afraid|worry|worried)\b/, () => "Remember, CFDs are high risk and you can lose the money you put in. That's why we start small, with zero point zero one. Does that sound okay?"],
+  [/\b(how much|minimum|need to start|start with|how much money)\b/, () => "You can start small — the minimum volume on dollar pairs is zero point zero one, so you only need enough margin for that. Would you like to see the required margin on the order screen?"],
+  [/\b(mt5|metatrader|iphone|apple|webtrader|web trader)\b/, () => "There's the CMTrading X app on Android, the CMTrading app on iPhone, Webtrader in the browser, and MT5 on the CMTrading S1 server. Which device are you on?"],
+  [/\b(thank you|thanks|cheers|bye|goodbye|see you)\b/, n => "You're very welcome" + (n ? ", " + n : "") + "! You did really well today. Shall we do one more quick recap before you go?"],
+  [/\b(confused|don't understand|dont understand|not sure|not really|not yet|don't know|dont know)\b/, () => "No problem at all, that's what I'm here for. Let's slow down — which word should I explain more simply?"],
+  [/\b(yes|yeah|yep|ok|okay|got it|i see|sure|alright|done|ready)\b/, () => "Perfect! Tell me what you see on your screen right now and I'll guide you from there."],
+  [/\b(no)\b/, () => "Okay, no problem. What would you like to look at first — the platform, or how a trade works?"]
+];
+function localAnswer(text) {
+  const t = " " + String(text).toLowerCase().replace(/[^a-z0-9'\s]/g, " ").replace(/\s+/g, " ") + " ";
+  const n = (clientName || "").trim();
+  for (const pair of KB) { if (pair[0].test(t)) { try { return pair[1](n); } catch(e) {} } }
+  return "Hmm, good question — let me make sure I get it right for you. Can you tell me a little more about what you mean?";
+}
+
+/* ================= one conversation turn ================= */
+function speakLine(text) {
+  turnId++;
+  thinking = false;
+  stopSpeech();
+  const gen = speechGen;
+  speaking = true;
+  setTalking(true);
+  setState(trainer.name + " is speaking");
+  showCap(text);
+  enqueueSpeech(text, gen);
+}
+async function handleUser(text) {
+  text = (text || "").trim();
+  if (!text || !sessionOn) return;
+  bubble("you", text);
+  if (brainAbort) { try { brainAbort.abort(); } catch(e) {} brainAbort = null; }
+  clearInterim();
+  stopRec();
+  stopSpeech();
+  turnId++;
+  const my = turnId;
+  const gen = speechGen;
+  thinking = true; speaking = false;
+  setState(trainer.name + " is replying…");
+  history.push({ role: "user", content: text });
+  if (history.length > 18) history = history.slice(-18);
+  const msgs = [{ role: "system", content: buildSystem(trainer) }].concat(history);
+  let enqueued = false;
+  const onSentence = s => {
+    if (my !== turnId) return;
+    const c = cleanSpeech(s);
+    if (!c) return;
+    enqueued = true;
+    if (!speaking) { speaking = true; setTalking(true); setState(trainer.name + " is speaking"); }
+    showCap(c);
+    enqueueSpeech(c, gen);
+  };
+  let reply = "";
+  try {
+    const r = await askLLM(msgs, {
+      onFirst: () => { if (my === turnId) setState(trainer.name + " is speaking"); },
+      onSentence
+    });
+    reply = cleanSpeech(r.text || "");
+  } catch(e) { reply = ""; }
+  if (my !== turnId || !sessionOn) return;
+  thinking = false;
+  if (!reply) reply = localAnswer(text);
+  if (!reply) reply = "Sorry, I lost you for a second there — could you say that again?";
+  history.push({ role: "assistant", content: reply });
+  bubble("ava", reply);
+  if (!enqueued) {
+    speaking = true; setTalking(true); setState(trainer.name + " is speaking");
+    showCap(reply);
+    enqueueSpeech(reply, gen);
+  } else if (!speechBusy && !speechQ.length) {
+    onSpeechIdle();
+  }
+}
+
+/* ================= mic (continuous, with live transcript and auto-commit) ================= */
 const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+function setInterim(t) {
+  interimTxt = t || "";
+  if (interimTxt) setState('Hearing: "' + interimTxt.slice(-80) + '"');
+  else if (!speaking && !thinking && sessionOn) setState(idleStatus());
+}
+function clearInterim() { clearTimeout(interimTimer); interimTxt = ""; }
 function startRec() {
   if (!SR || !micOn || !sessionOn || rec || speaking || thinking) return;
   let r;
   try { r = new SR(); } catch(e) { return; }
   rec = r;
-  r.lang = "en-GB"; r.continuous = true; r.interimResults = false; r.maxAlternatives = 1;
-  r.onresult = ev => { for (let i = ev.resultIndex; i < ev.results.length; i++) if (ev.results[i].isFinal) handleUser(ev.results[i][0].transcript); };
-  r.onend = () => { if (rec === r) { rec = null; if (sessionOn && micOn && !speaking && !thinking) setTimeout(startRec, 250); } };
-  r.onerror = ev => { if (ev.error === "not-allowed" || ev.error === "service-not-allowed") { rec = null; micOn = false; syncMic(); } };
+  r.lang = "en-GB"; r.continuous = true; r.interimResults = true; r.maxAlternatives = 1;
+  r.onresult = ev => {
+    if (rec !== r) return;
+    let interim = "", finalTxt = "";
+    for (let i = ev.resultIndex; i < ev.results.length; i++) {
+      const res = ev.results[i];
+      if (res.isFinal) finalTxt += res[0].transcript + " ";
+      else interim += res[0].transcript;
+    }
+    if (finalTxt.trim()) {
+      clearTimeout(interimTimer); interimTxt = "";
+      handleUser(finalTxt);
+      return;
+    }
+    if (interim.trim()) {
+      setInterim(interim.trim());
+      clearTimeout(interimTimer);
+      interimTimer = setTimeout(() => {
+        const t = interimTxt; interimTxt = "";
+        if (t && rec === r) handleUser(t);
+      }, 1100);
+    }
+  };
+  r.onerror = ev => {
+    if (rec !== r) return;
+    if (ev.error === "not-allowed" || ev.error === "service-not-allowed") {
+      rec = null; micOn = false; syncMic();
+      setState("Microphone blocked — allow it in the browser, or type below");
+    }
+  };
+  r.onend = () => {
+    if (rec === r) {
+      rec = null;
+      if (sessionOn && micOn && !speaking && !thinking) setTimeout(startRec, 300);
+    }
+  };
   try { r.start(); } catch(e) { rec = null; }
 }
-function stopRec() { if (rec) { const r = rec; rec = null; try { r.stop(); } catch(e){} } }
+function stopRec() { if (rec) { const r = rec; rec = null; try { r.stop(); } catch(e) {} } }
 function syncMic() { $("micBtn").classList.toggle("off", !micOn); $("micLbl").textContent = micOn ? "Mute" : "Unmute"; }
 
 /* ================= camera ================= */
@@ -449,7 +858,9 @@ function stopScreen() {
 function shareMaterial(i) {
   if (screenStream) stopScreen();
   if (matActive !== null) clearMaterial(true);
-  const m = MATERIALS[i]; matActive = i;
+  const m0 = MATERIALS[i]; matActive = i;
+  const m = Object.assign({}, m0);
+  if (m.trainerPhoto) { m.type = "img"; m.src = trainer.photo; m.title = "Meet your trainer " + trainer.name; }
   if (m.type === "img") {
     shareImg.src = m.src; shareImg.classList.add("showing"); shareVid.classList.remove("showing");
     shareLbl.textContent = trainer.name + " is sharing: " + m.title;
@@ -471,19 +882,28 @@ function clearMaterial(silent) {
   shareImg.classList.remove("showing"); shareVid.classList.remove("showing");
   matActive = null; $("stopShareBtn").classList.remove("on"); shareLayer.classList.remove("act");
   if (screenStream) { stage.classList.add("sharing"); shareLayer.classList.add("act"); } else stage.classList.remove("sharing");
-  if (!silent) setState(speaking ? trainer.name + " is speaking" : (micOn ? "Listening — your turn, just talk" : "Muted — unmute to talk"));
+  if (!silent) setState(speaking ? trainer.name + " is speaking" : idleStatus());
 }
 function stopMaterial() { clearMaterial(false); }
 $("stopShareBtn").onclick = stopMaterial;
 
 const matList = $("matList");
-MATERIALS.forEach((m, i) => {
-  const d = document.createElement("div"); d.className = "mat";
-  d.innerHTML = '<div class="th">' + (m.type === "img" ? '<img src="' + m.src + '">' : '<img src="ava-webcam-v4-20261230-123137.png" style="opacity:.55"><div class="pl">▶</div>') + '</div>' +
-                '<div><div class="mt">' + m.title + '</div><div class="ms">' + m.sub + '</div></div>';
-  d.onclick = () => { if (matActive === i) stopMaterial(); else shareMaterial(i); };
-  matList.appendChild(d);
-});
+function buildMaterials() {
+  if (!matList) return;
+  const keep = matActive;
+  matList.innerHTML = "";
+  MATERIALS.forEach((m, i) => {
+    const isTrainer = !!m.trainerPhoto;
+    const src = isTrainer ? trainer.photo : m.src;
+    const title = isTrainer ? ("Meet your trainer " + trainer.name) : m.title;
+    const d = document.createElement("div"); d.className = "mat";
+    if (keep === i) d.style.borderColor = "#3ddc97";
+    d.innerHTML = '<div class="th">' + (m.type === "img" ? '<img src="' + src + '">' : '<img src="ava-webcam-v4-20261230-123137.png" style="opacity:.55"><div class="pl">▶</div>') + '</div>' +
+                  '<div><div class="mt">' + title + '</div><div class="ms">' + m.sub + '</div></div>';
+    d.onclick = () => { if (matActive === i) stopMaterial(); else shareMaterial(i); };
+    matList.appendChild(d);
+  });
+}
 
 /* ================= tabs, chips, topics ================= */
 document.querySelectorAll(".tabs button").forEach(b => {
@@ -496,8 +916,8 @@ const qBox = $("quick");
 CHIPS.forEach(c => { const b = document.createElement("button"); b.className = "q"; b.textContent = c; b.onclick = () => handleUser(c); qBox.appendChild(b); });
 const tpBox = $("topics");
 TOPICS.forEach(t => { const b = document.createElement("button"); b.className = "tp"; b.textContent = t; b.onclick = () => handleUser(t); tpBox.appendChild(b); });
-$("send").onclick = () => { handleUser(msgIn.value); msgIn.value = ""; };
-msgIn.addEventListener("keydown", e => { if (e.key === "Enter") { handleUser(msgIn.value); msgIn.value = ""; } });
+$("send").onclick = () => { const v = msgIn.value; msgIn.value = ""; handleUser(v); };
+msgIn.addEventListener("keydown", e => { if (e.key === "Enter") { const v = msgIn.value; msgIn.value = ""; handleUser(v); } });
 
 /* ================= timer ================= */
 function startTimer() {
@@ -527,22 +947,26 @@ $("joinBtn").onclick = () => {
   const wantCam = $("lCam").classList.contains("on");
   $("lobby").style.display = "none";
   $("room").classList.add("on");
-  sessionOn = true; history = []; thinking = false; ttsAbort = false;
+  sessionOn = true; history = []; thinking = false; speaking = false;
+  if (brainAbort) { try { brainAbort.abort(); } catch(e) {} brainAbort = null; }
+  speechGen++; speechQ = []; speechBusy = false; turnId = 0;
   bubble("sys", trainer.name + " (CMTRADING) is in the room", true);
   bubble("sys", "You joined the meeting" + (clientName ? " — welcome, " + clientName : ""), true);
   startTimer();
   micOn = wantMic; syncMic();
-  try { navigator.mediaDevices.getUserMedia({ audio:true }).then(st => setTimeout(() => st.getTracks().forEach(tr => tr.stop()), 500)).catch(()=>{}); } catch(e){}
+  try { navigator.mediaDevices.getUserMedia({ audio:true }).then(st => setTimeout(() => st.getTracks().forEach(tr => tr.stop()), 600)).catch(()=>{}); } catch(e){}
   if (wantCam) startCam();
-  $("lprev").pause();
+  try { $("lprev").pause(); } catch(e) {}
   setTalking(false);
   const g = trainer.greet;
   history.push({ role: "assistant", content: g });
   bubble("ava", g);
-  speak(g);
+  speakLine(g);
 };
 $("endBtn").onclick = () => {
-  sessionOn = false; thinking = false; stopRec(); stopSpeech(); clearInterval(tick); stopCam(); stopScreen();
+  sessionOn = false; thinking = false;
+  if (brainAbort) { try { brainAbort.abort(); } catch(e) {} brainAbort = null; }
+  clearInterim(); stopRec(); stopSpeech(); clearInterval(tick); stopCam(); stopScreen();
   if (matActive !== null) clearMaterial(true);
   stage.classList.remove("sharing"); shareLayer.classList.remove("act");
   vidIdle.pause(); vidTalk.pause();
@@ -553,8 +977,8 @@ $("endBtn").onclick = () => {
 };
 $("micBtn").onclick = () => {
   micOn = !micOn; syncMic();
-  if (micOn) { if (!speaking && !thinking) startRec(); } else stopRec();
-  if (!speaking && !thinking && sessionOn) setState(micOn ? "Listening — your turn, just talk" : "Muted — unmute to talk");
+  if (micOn) { if (!speaking && !thinking && sessionOn) { setState(idleStatus()); startRec(); } }
+  else { clearInterim(); stopRec(); if (!speaking && !thinking && sessionOn) setState(idleStatus()); }
 };
 $("camBtn").onclick = () => { if (camOn) stopCam(); else startCam(); };
 $("screenBtn").onclick = toggleScreen;
@@ -567,6 +991,7 @@ $("chatBtn").onclick = () => {
   if (side.classList.contains("hide")) { side.classList.remove("hide"); document.querySelector('.tabs button[data-tab="chat"]').click(); }
   else side.classList.add("hide");
 };
+
 </script>
 </body>
 </html>
